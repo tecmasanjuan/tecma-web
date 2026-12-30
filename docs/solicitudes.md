@@ -8,7 +8,7 @@ La Solicitud de Retiro se procesa por correo mediante Resend, sin persistir dato
 
 ## Estructura y despliegue
 
-El módulo se mantiene autocontenido en `solicitudes/`, con su propia autenticación, estilos e imagen institucional. No depende de recursos de la landing ubicada en `/web/`.
+El módulo se mantiene autocontenido en `solicitudes/`, con su propia autenticación, estilos e imagen institucional.
 
 ```text
 solicitudes/
@@ -25,7 +25,7 @@ solicitudes/
     └── img/tecma-logo.png
 ```
 
-En DonWeb se prevé copiar esa carpeta a `public_html/solicitudes/`. La landing puede continuar publicada independientemente en `public_html/web/`.
+El despliegue de cPanel publica el módulo en `public_html/solicitudes/` y la portada en `public_html/index.html`.
 
 ## Configuración de acceso
 

@@ -85,8 +85,10 @@ La versión actual prioriza una arquitectura sencilla, mantenible y con bajo cos
 
 ### Infraestructura
 
-La landing puede servirse como sitio estático, pero el formulario requiere un hosting con PHP y
-cURL para ejecutar `api/contacto.php`.
+El despliegue de cPanel sirve la landing en la raíz y mantiene los archivos estáticos en
+`/web/assets/` y el formulario en `/web/api/contacto.php`. Para una vista previa local,
+serví `index.html` desde la raíz y montá `assets/` bajo `/web/assets/`. El formulario
+requiere PHP con cURL y la configuración de contacto del entorno.
 
 La infraestructura de producción debe mantenerse separada del código fuente siempre que implique credenciales, secretos o configuración sensible.
 

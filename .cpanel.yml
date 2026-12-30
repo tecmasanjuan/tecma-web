@@ -8,6 +8,8 @@ deployment:
       STAGEPATH="$PUBLICPATH/.tecma-deploy-stage-$$"
       BACKUPPATH="$PUBLICPATH/.tecma-deploy-backup-$$"
       SWAP_INICIADO=0
+      INDEX_RESPALDADO=0
+      INDEX_PROMOVIDO=0
       WEB_RESPALDADO=0
       SOLICITUDES_RESPALDADO=0
       ROBOTS_RESPALDADO=0
@@ -35,6 +37,16 @@ deployment:
             fi
           else
             printf '%s\n' 'El destino de web sigue existiendo; se omite la restauración de su backup.' >&2
+          fi
+        fi
+
+        if [ "$INDEX_PROMOVIDO" -eq 1 ]; then
+          if [ "$INDEX_RESPALDADO" -eq 1 ]; then
+            if ! /bin/mv -f "$BACKUPPATH/index.html" "$PUBLICPATH/index.html"; then
+              printf '%s\n' 'No se pudo restaurar el backup de index.html.' >&2
+            fi
+          elif ! /bin/rm -f "$PUBLICPATH/index.html"; then
+            printf '%s\n' 'No se pudo retirar la portada promovida.' >&2
           fi
         fi
 
@@ -100,20 +112,27 @@ deployment:
       trap finalizar_despliegue EXIT
 
       /bin/mkdir -p "$STAGEPATH/web" "$BACKUPPATH"
-      /bin/cp index.html "$STAGEPATH/web/index.html"
+      /bin/cp index.html "$STAGEPATH/index.html"
+      /bin/cp web.htaccess "$STAGEPATH/web/.htaccess"
       /bin/cp -R assets "$STAGEPATH/web/"
       /bin/cp -R api "$STAGEPATH/web/"
       /bin/cp -R solicitudes "$STAGEPATH/solicitudes"
       /bin/cp robots.txt "$STAGEPATH/robots.txt"
       /bin/cp sitemap.xml "$STAGEPATH/sitemap.xml"
 
-      [ -f "$STAGEPATH/web/index.html" ]
+      [ -f "$STAGEPATH/index.html" ]
+      [ -f "$STAGEPATH/web/.htaccess" ]
       [ -d "$STAGEPATH/web/assets" ]
       [ -f "$STAGEPATH/web/api/contacto.php" ]
       [ -f "$STAGEPATH/solicitudes/index.php" ]
       [ -f "$STAGEPATH/solicitudes/includes/auth.php" ]
       [ -f "$STAGEPATH/robots.txt" ]
       [ -f "$STAGEPATH/sitemap.xml" ]
+
+      if [ -e "$PUBLICPATH/index.html" ]; then
+        /bin/cp -p "$PUBLICPATH/index.html" "$BACKUPPATH/index.html"
+        INDEX_RESPALDADO=1
+      fi
 
       SWAP_INICIADO=1
       if [ -e "$PUBLICPATH/web" ]; then
@@ -133,6 +152,8 @@ deployment:
         SITEMAP_RESPALDADO=1
       fi
 
+      /bin/mv -f "$STAGEPATH/index.html" "$PUBLICPATH/index.html"
+      INDEX_PROMOVIDO=1
       /bin/mv "$STAGEPATH/web" "$PUBLICPATH/web"
       WEB_PROMOVIDO=1
       /bin/mv "$STAGEPATH/solicitudes" "$PUBLICPATH/solicitudes"

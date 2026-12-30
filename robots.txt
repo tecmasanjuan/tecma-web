@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 
 Disallow: /api/
+Disallow: /web/api/
 Disallow: /docs/
 Disallow: /legacy/
 Disallow: /supabase/

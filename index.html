@@ -5,35 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="TeCMA San Juan: servicios para la gestión responsable de residuos."
+      content="TeCMA San Juan brinda servicios de recolección, transporte, tratamiento y disposición final de residuos. Consultanos por nuestros servicios en San Juan."
     />
-    <title>TeCMA San Juan</title>
+    <title>TeCMA San Juan | Gestión de residuos en San Juan</title>
+    <link rel="canonical" href="https://www.tecmasanjuan.com.ar/" />
     <!-- Open Graph / redes sociales -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="TeCMA San Juan" />
+    <meta property="og:title" content="TeCMA San Juan | Gestión de residuos en San Juan" />
+    <meta property="og:site_name" content="TeCMA San Juan" />
+    <meta property="og:locale" content="es_AR" />
 
     <meta
       property="og:description"
-      content="Servicios para una gestión responsable de residuos, con una mirada puesta en el cuidado del ambiente."
+      content="TeCMA San Juan brinda servicios de recolección, transporte, tratamiento y disposición final de residuos. Consultanos por nuestros servicios en San Juan."
     />
 
-    <meta property="og:url" content="https://tecmasanjuan.com.ar/web/" />
+    <meta property="og:url" content="https://www.tecmasanjuan.com.ar/" />
 
     <meta
       property="og:image"
-      content="https://tecmasanjuan.com.ar/web/assets/img/tecma-instalaciones.jpg"
+      content="https://www.tecmasanjuan.com.ar/web/assets/img/tecma-instalaciones.jpg"
     />
 
     <meta property="og:image:alt" content="Instalaciones y vehículos de TeCMA San Juan" />
-    <link rel="icon" href="assets/img/favicon.png" type="image/png" />
-    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="icon" href="/web/assets/img/favicon.png" type="image/png" />
+    <link rel="stylesheet" href="/web/assets/css/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "TeCMA San Juan",
+        "legalName": "TeCMA San Juan S.A.",
+        "url": "https://www.tecmasanjuan.com.ar/",
+        "logo": "https://www.tecmasanjuan.com.ar/web/assets/img/tecma-logo.png",
+        "telephone": "+5492645049668",
+        "email": "info@tecmasanjuan.com.ar",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Calle Proyectada K, Lote 56, Parque Industrial",
+          "addressLocality": "Chimbas",
+          "addressRegion": "San Juan",
+          "addressCountry": "AR"
+        }
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
       <div class="container header-content">
         <a class="brand" href="#inicio" aria-label="TeCMA San Juan, inicio">
-          <img src="assets/img/tecma-logo.png" alt="TeCMA San Juan S.A." />
+          <img src="/web/assets/img/tecma-logo.png" alt="TeCMA San Juan S.A." />
         </a>
         <nav aria-label="Navegación principal">
           <ul class="nav-list">
@@ -62,12 +84,12 @@
           <div class="hero-image-frame">
             <img
               class="hero-image hero-image--current"
-              src="assets/img/tecma-instalaciones.jpg"
+              src="/web/assets/img/tecma-instalaciones.jpg"
               alt="Instalaciones y vehículos de TeCMA San Juan"
             />
             <img
               class="hero-image hero-image--alternate"
-              src="assets/img/camion-tecma.jpg"
+              src="/web/assets/img/camion-tecma.jpg"
               alt="Camión de TeCMA San Juan"
               aria-hidden="true"
             />
@@ -142,7 +164,7 @@
             </ul>
           </div>
           <figure class="qr-card">
-            <img src="assets/img/mercado-pago-qr.jpg" alt="Código QR para pago con Mercado Pago" />
+            <img src="/web/assets/img/mercado-pago-qr.jpg" alt="Código QR para pago con Mercado Pago" />
             <figcaption>Escaneá el QR desde la app de Mercado Pago.</figcaption>
           </figure>
         </div>
@@ -165,7 +187,7 @@
               </p>
             </address>
           </div>
-          <form class="contact-form" action="api/contacto.php" method="post" aria-describedby="form-status">
+          <form class="contact-form" action="/web/api/contacto.php" method="post" aria-describedby="form-status">
             <fieldset>
               <legend>Formulario de contacto</legend>
               <label for="nombre">Nombre</label>
@@ -206,7 +228,7 @@
 
     <footer class="site-footer">
       <div class="container footer-content">
-        <img src="assets/img/tecma-logo.png" alt="TeCMA San Juan S.A." />
+        <img src="/web/assets/img/tecma-logo.png" alt="TeCMA San Juan S.A." />
         <p>© <span id="year">2026</span> TeCMA San Juan. Todos los derechos reservados.</p>
         <p>
           Desarrollado por
@@ -216,6 +238,6 @@
         </p>
       </div>
     </footer>
-    <script src="assets/js/contacto.js" defer></script>
+    <script src="/web/assets/js/contacto.js" defer></script>
   </body>
 </html>

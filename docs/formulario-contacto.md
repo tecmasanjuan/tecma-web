@@ -1,7 +1,7 @@
 # Formulario de contacto
 
 El formulario de la landing conserva sus campos visibles actuales (`nombre`, `email` y
-`mensaje`) y envía JSON mediante `POST` a `/api/contacto.php`. El endpoint valida los datos,
+`mensaje`) y envía JSON mediante `POST` a `/web/api/contacto.php` en producción. El endpoint valida los datos,
 guarda primero la consulta en Supabase y luego intenta notificar por Resend. Un fallo de Resend
 no elimina la consulta guardada.
 
